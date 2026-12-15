@@ -1,0 +1,238 @@
+{
+ "nazvanie": "Прайс на работы — Электрик 70",
+ "data": "2026-12-15",
+ "istochnik": "фото прайса от владельца 14.12.2026",
+ "raboty": [
+  {
+   "kod": "korobka_raspred",
+   "nazvanie": "Монтаж распределительной коробки и расключение",
+   "ed": "шт",
+   "cena": 950.0,
+   "ot": false
+  },
+  {
+   "kod": "kabel_1_5_2_5",
+   "nazvanie": "Укладка кабеля ВВГ 3×1,5 – 3×2,5",
+   "ed": "м",
+   "cena": 180.0,
+   "ot": false
+  },
+  {
+   "kod": "kabel_4_6",
+   "nazvanie": "Укладка кабеля ВВГ 3×4 – 3×6",
+   "ed": "м",
+   "cena": 200.0,
+   "ot": false
+  },
+  {
+   "kod": "kabel_10",
+   "nazvanie": "Укладка кабеля ВВГ 3×10",
+   "ed": "м",
+   "cena": 240.0,
+   "ot": false
+  },
+  {
+   "kod": "podrozetnik",
+   "nazvanie": "Установка коробки Ø68 мм (подрозетника)",
+   "ed": "шт",
+   "cena": 550.0,
+   "ot": false
+  },
+  {
+   "kod": "vykl",
+   "nazvanie": "Установка выключателя встраиваемого",
+   "ed": "шт",
+   "cena": 530.0,
+   "ot": false
+  },
+  {
+   "kod": "rozetka_1",
+   "nazvanie": "Установка розетки 1-местной встраиваемой однофазной",
+   "ed": "шт",
+   "cena": 600.0,
+   "ot": false
+  },
+  {
+   "kod": "rozetka_2",
+   "nazvanie": "Установка розетки 2-местной встраиваемой однофазной",
+   "ed": "шт",
+   "cena": 800.0,
+   "ot": false
+  },
+  {
+   "kod": "rozetka_3",
+   "nazvanie": "Установка розетки 3-местной встраиваемой однофазной",
+   "ed": "шт",
+   "cena": 1000.0,
+   "ot": false
+  },
+  {
+   "kod": "rozetka_4",
+   "nazvanie": "Установка розетки 4-местной встраиваемой однофазной",
+   "ed": "шт",
+   "cena": 1200.0,
+   "ot": false
+  },
+  {
+   "kod": "tv",
+   "nazvanie": "Установка ТВ-розетки",
+   "ed": "шт",
+   "cena": 450.0,
+   "ot": false
+  },
+  {
+   "kod": "avtomat_1p",
+   "nazvanie": "Установка автоматического выключателя 1-полюсного",
+   "ed": "шт",
+   "cena": 490.0,
+   "ot": false
+  },
+  {
+   "kod": "avtomat_2p",
+   "nazvanie": "Установка автоматического выключателя 2-полюсного",
+   "ed": "шт",
+   "cena": 650.0,
+   "ot": false
+  },
+  {
+   "kod": "uzo_1f",
+   "nazvanie": "Установка УЗО (однофазного)",
+   "ed": "шт",
+   "cena": 700.0,
+   "ot": false
+  },
+  {
+   "kod": "shchit_nakl",
+   "nazvanie": "Установка щита накладного",
+   "ed": "шт",
+   "cena": 1150.0,
+   "ot": false
+  },
+  {
+   "kod": "shtroba",
+   "nazvanie": "Штроба",
+   "ed": "м",
+   "cena": 600.0,
+   "ot": false
+  },
+  {
+   "kod": "prohodka",
+   "nazvanie": "Проходка в стене",
+   "ed": "шт",
+   "cena": 150.0,
+   "ot": false
+  },
+  {
+   "kod": "shchit_sborka",
+   "nazvanie": "Сборка щита",
+   "ed": "шт",
+   "cena": 5000.0,
+   "ot": true
+  },
+  {
+   "kod": "koronka",
+   "nazvanie": "Коронка подрозетника",
+   "ed": "шт",
+   "cena": 1200.0,
+   "ot": false
+  }
+ ],
+ "materialy": [],
+ "kalkulyator": {
+  "sostav": {
+   "rozetka": {
+    "podrozetnik": 1.0,
+    "koronka": 1.0,
+    "rozetka_1": 1.0
+   },
+   "rmesto": {
+    "shtroba": 3.0,
+    "kabel_1_5_2_5": 3.0
+   },
+   "vykl": {
+    "podrozetnik": 1.0,
+    "koronka": 1.0,
+    "vykl": 1.0
+   },
+   "vmesto": {
+    "shtroba": 3.0,
+    "kabel_1_5_2_5": 3.0
+   },
+   "svet": {
+    "kabel_1_5_2_5": 5.0
+   },
+   "tv": {
+    "podrozetnik": 1.0,
+    "koronka": 1.0,
+    "tv": 1.0,
+    "shtroba": 3.0
+   },
+   "plita": {
+    "kabel_4_6": 20.0,
+    "avtomat_1p": 1.0,
+    "podrozetnik": 1.0,
+    "koronka": 1.0,
+    "rozetka_1": 1.0,
+    "shtroba": 3.0
+   },
+   "duhovka": {
+    "kabel_4_6": 20.0,
+    "avtomat_1p": 1.0,
+    "podrozetnik": 1.0,
+    "koronka": 1.0,
+    "rozetka_1": 1.0,
+    "shtroba": 3.0
+   },
+   "boiler": {
+    "kabel_1_5_2_5": 10.0,
+    "avtomat_1p": 1.0,
+    "podrozetnik": 1.0,
+    "koronka": 1.0,
+    "rozetka_1": 1.0,
+    "shtroba": 3.0
+   },
+   "posuda": {
+    "kabel_1_5_2_5": 10.0,
+    "avtomat_1p": 1.0,
+    "podrozetnik": 1.0,
+    "koronka": 1.0,
+    "rozetka_1": 1.0,
+    "shtroba": 3.0
+   },
+   "stiral": {
+    "kabel_1_5_2_5": 10.0,
+    "avtomat_1p": 1.0,
+    "podrozetnik": 1.0,
+    "koronka": 1.0,
+    "rozetka_1": 1.0,
+    "shtroba": 3.0
+   },
+   "pol": {
+    "kabel_1_5_2_5": 10.0,
+    "avtomat_1p": 1.0,
+    "podrozetnik": 1.0,
+    "koronka": 1.0,
+    "shtroba": 3.0
+   },
+   "kond": {
+    "kabel_1_5_2_5": 10.0,
+    "avtomat_1p": 1.0,
+    "podrozetnik": 1.0,
+    "koronka": 1.0,
+    "rozetka_1": 1.0,
+    "shtroba": 3.0
+   },
+   "komnata": {
+    "korobka_raspred": 2.0
+   },
+   "shchit": {
+    "shchit_sborka": 1.0
+   }
+  },
+  "spread": 0.15,
+  "na_mesto": {
+   "rozetok_na_mesto": 2.0,
+   "vykl_na_mesto": 2.0
+  }
+ }
+}
