@@ -676,7 +676,7 @@ function calc(){var area=+qz.querySelector('#qzArea').value||0,q={},nm={svet:'Т
 qz.querySelector('#qzGo').addEventListener('click',function(){var ph=qz.querySelector('#qzPh'),msg=qz.querySelector('#qzMsg'),d=ph.value.replace(/\D/g,'');
  if(d.length<10){ph.classList.remove('bad');void ph.offsetWidth;ph.classList.add('bad');ph.focus();return}
  if(!qz.querySelector('#qzOk').checked){msg.innerHTML='<b style="color:#ffe066">Отметьте согласие на обработку данных.</b>';return}
- shown=true;calc();goal('quiz_submit');goal('form_submit');
+ shown=true;calc();goal('quiz_submit');
  var via=(qz.querySelector('input[name=qzVia]:checked')||{}).value||'wa',t=lastText+'\nТелефон: '+ph.value+'\nПрислать расчёт в: '+(via==='max'?'MAX':'WhatsApp');
  sendLead({phone:ph.value,text:t,service:'Расчёт калькулятора'},via,function(res,w){
  if(res==='bot'){msg.innerHTML='<b>Открыли бота «Электрик» в MAX — нажмите «Начать», и он пришлёт ваш расчёт.</b>';return}
