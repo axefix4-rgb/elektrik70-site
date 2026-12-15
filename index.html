@@ -595,8 +595,17 @@ f.addEventListener('submit',function(e){e.preventDefault();var d=ph.value.replac
   msg.innerHTML='<b>Спасибо! Нажмите «Отправить» в WhatsApp — заявка уйдёт нам.</b>'+(tel?' Не открылось — позвоните: <a href="'+tel+'">'+CFG.phone+'</a>':'')}
  else msg.innerHTML='<b style="color:#ffe066">Демо-режим: впишите номер WhatsApp в настройки (CFG.wa).</b>'})});
 /* отправка заявки в систему «Заявки» (если задан CFG.leadApi) */
-function srcTag(){var q=new URLSearchParams(location.search);return q.get('src')||q.get('utm_source')||''}
-function sendLead(o,via,fallback){var body=JSON.stringify({phone:o.phone,text:(o.text||'').slice(0,4000),service:o.service||'',via:via,page:location.href,src:srcTag()});
+/* откуда пришёл человек: метки из ссылки (utm_*, yclid, src) запоминаются при первом заходе на 30 дней */
+var SRC_KEYS=['src','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'];
+function srcInfo(){var q=new URLSearchParams(location.search),o={},has=false;
+ SRC_KEYS.forEach(function(k){var v=q.get(k);if(v){o[k]=v.slice(0,200);has=true}});
+ try{if(has){o.t=Date.now();localStorage.setItem('el_src',JSON.stringify(o))}
+  else{var s=JSON.parse(localStorage.getItem('el_src')||'null');if(s&&Date.now()-(s.t||0)<30*864e5)o=s}}catch(e){}
+ delete o.t;return o}
+var SRC=srcInfo();
+function srcTag(){return SRC.src||SRC.utm_source||''}
+function sendLead(o,via,fallback){var body=JSON.stringify({phone:o.phone,text:(o.text||'').slice(0,4000),service:o.service||'',via:via,page:location.href,src:srcTag(),
+ utm_source:SRC.utm_source||'',utm_medium:SRC.utm_medium||'',utm_campaign:SRC.utm_campaign||'',utm_content:SRC.utm_content||'',utm_term:SRC.utm_term||'',yclid:SRC.yclid||''});
  if(!CFG.leadApi){fallback(null);return}
  if(via==='max'){var w=window.open('','_blank');
   fetch(CFG.leadApi,{method:'POST',headers:{'Content-Type':'application/json'},body:body}).then(function(r){return r.json()}).then(function(j){
