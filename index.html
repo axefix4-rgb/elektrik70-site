@@ -517,6 +517,7 @@
 <footer id="kontakty"><div class="w">
   <div class="g">
     <div><h3>Контакты</h3><a class="big" data-k="tel" href="#"><span data-cfg="phone">[ТЕЛЕФОН]</span></a>
+      <a class="big" data-k="tel2" href="#" style="display:block;font-size:.8em"><span data-cfg="phone2"></span></a>
       <p data-cfg="hours">[ЧАСЫ РАБОТЫ]</p>
       <div class="msgs"><a data-k="wa" href="#">WhatsApp</a><a data-k="max" href="#">MAX</a><a data-k="tg" href="#">Telegram</a></div></div>
     <div><h3>Где работаем</h3><p>Томск</p><p data-cfg="area">Квартиры, новостройки, частные дома</p></div>
@@ -535,6 +536,7 @@ var CFG={
   metrika:115111774,                 // номер счётчика Яндекс Метрики, например 12345678
   name:'Электрик',           // название в шапке и подвале (решение владельца 14.12)
   phone:'8 913 850-04-69',                  // телефон для показа: '+7 900 000-00-00'
+  phone2:'8 (3822) 30-04-69',               // второй (городской) телефон, пусто — скроется
   hours:'с 9:00 до 20:00',                  // часы работы: 'ежедневно 9:00–20:00'
   wa:'79059929351',                     // номер WhatsApp цифрами: '79000000000'
   max:'https://max.ru/u/f9LHodD0cOI-EgQhBEE_WXXAMOP1DbgMudTp3Dhrs18sNMz9elWUYmbzsws',                    // ссылка на чат MAX: 'https://max.ru/...'
@@ -553,13 +555,14 @@ if(CFG.metrika){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[
  ym(CFG.metrika,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true})}
 /* подстановка настроек */
 $('[data-cfg]').forEach(function(el){var v=CFG[el.dataset.cfg];if(v){el.textContent=v;el.classList.remove('ph')}});
-var tel=CFG.phone?'tel:+'+CFG.phone.replace(/\D/g,'').replace(/^8/,'7'):'',
- links={tel:tel,wa:CFG.wa?'https://wa.me/'+CFG.wa.replace(/\D/g,''):'',max:CFG.max,maxch:CFG.maxch,tg:CFG.tg?'https://t.me/'+CFG.tg.replace('@',''):'',policy:CFG.policy,art1:CFG.art1,art2:CFG.art2,art3:CFG.art3};
-$('[data-k]').forEach(function(a){var h=links[a.dataset.k];if(h){a.href=h;if(/^https?:/.test(h)&&!/^art/.test(a.dataset.k))a.target='_blank'}else if(a.dataset.k==='tg')a.style.display='none';else a.addEventListener('click',function(e){e.preventDefault()})});
+function telOf(p){return p?'tel:+'+p.replace(/\D/g,'').replace(/^8/,'7'):''}
+var tel=telOf(CFG.phone),
+ links={tel:tel,tel2:telOf(CFG.phone2),wa:CFG.wa?'https://wa.me/'+CFG.wa.replace(/\D/g,''):'',max:CFG.max,maxch:CFG.maxch,tg:CFG.tg?'https://t.me/'+CFG.tg.replace('@',''):'',policy:CFG.policy,art1:CFG.art1,art2:CFG.art2,art3:CFG.art3};
+$('[data-k]').forEach(function(a){var h=links[a.dataset.k];if(h){a.href=h;if(/^https?:/.test(h)&&!/^art/.test(a.dataset.k))a.target='_blank'}else if(a.dataset.k==='tg'||a.dataset.k==='tel2')a.style.display='none';else a.addEventListener('click',function(e){e.preventDefault()})});
 if(!CFG.art1&&!CFG.art2&&!CFG.art3&&CFG.phone){var pz=root.querySelector('#poleznoe .arts');if(pz)pz.style.display='none'}
 root.querySelector('#elYear').textContent=new Date().getFullYear();
 /* цели Метрики на кнопки связи */
-var G={tel:'tel_click',wa:'wa_click',max:'max_click',maxch:'max_click',tg:'tg_click'};
+var G={tel:'tel_click',tel2:'tel_click',wa:'wa_click',max:'max_click',maxch:'max_click',tg:'tg_click'};
 $('[data-k]').forEach(function(a){if(G[a.dataset.k])a.addEventListener('click',function(){goal(G[a.dataset.k])})});
 /* бегущие строки: текст дублируется для бесконечной прокрутки */
 $('[data-run]').forEach(function(t){var s=t.dataset.run.split('|').map(function(x){return '<span>'+x+'</span>'}).join('');t.innerHTML=s});
