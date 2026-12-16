@@ -418,7 +418,7 @@
           <h3>Узнать цену</h3><p>Оставьте телефон — сразу покажем цену «от … до …» по нашему прайсу, а подробный расчёт пришлём в мессенджер.</p>
           <label>Телефон *<input id="qzPh" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__"></label>
           <label class="agree"><input type="checkbox" id="qzOk" checked><span>Согласен на обработку персональных данных по <a data-k="policy" href="#">политике</a></span></label>
-          <div class="qz-via"><span>Куда прислать расчёт:</span><label><input type="radio" name="qzVia" value="wa" checked> WhatsApp</label><label><input type="radio" name="qzVia" value="max"> MAX</label></div>
+          <div class="qz-via"><span>Куда прислать расчёт:</span><label><input type="radio" name="qzVia" value="wa" checked> WhatsApp</label><label class="qz-max"><input type="radio" name="qzVia" value="max"> MAX</label></div>
           <button class="btn" type="button" id="qzGo">Показать цену и получить расчёт</button>
           <div class="msg" id="qzMsg"></div>
           <button class="btn o" type="button" data-go="2" style="margin-top:10px;width:100%">← Изменить комнаты</button>
@@ -539,7 +539,7 @@ var CFG={
   phone2:'8 (3822) 30-04-69',               // второй (городской) телефон, пусто — скроется
   hours:'с 9:00 до 20:00',                  // часы работы: 'ежедневно 9:00–20:00'
   wa:'79138500469',                     // номер WhatsApp цифрами: '79000000000'
-  max:'https://max.ru/u/f9LHodD0cOI-EgQhBEE_WXXAMOP1DbgMudTp3Dhrs18sNMz9elWUYmbzsws',                    // ссылка на чат MAX: 'https://max.ru/...'
+  max:'',  // MAX убран по просьбе владельца 16.12 (старая ссылка: см. git-историю)                    // ссылка на чат MAX: 'https://max.ru/...'
   maxch:'',                  // ссылка на канал MAX
   tg:'+79138500469',                     // Telegram без @: 'name' (пусто — кнопка скроется)
   policy:'politika.html',                 // ссылка на политику персональных данных
@@ -558,8 +558,9 @@ $('[data-cfg]').forEach(function(el){var v=CFG[el.dataset.cfg];if(v){el.textCont
 function telOf(p){return p?'tel:+'+p.replace(/\D/g,'').replace(/^8/,'7'):''}
 var tel=telOf(CFG.phone),
  links={tel:tel,tel2:telOf(CFG.phone2),wa:CFG.wa?'https://wa.me/'+CFG.wa.replace(/\D/g,''):'',max:CFG.max,maxch:CFG.maxch,tg:CFG.tg?'https://t.me/'+CFG.tg.replace('@',''):'',policy:CFG.policy,art1:CFG.art1,art2:CFG.art2,art3:CFG.art3};
-$('[data-k]').forEach(function(a){var h=links[a.dataset.k];if(h){a.href=h;if(/^https?:/.test(h)&&!/^art/.test(a.dataset.k))a.target='_blank'}else if(a.dataset.k==='tg'||a.dataset.k==='tel2')a.style.display='none';else a.addEventListener('click',function(e){e.preventDefault()})});
+$('[data-k]').forEach(function(a){var h=links[a.dataset.k];if(h){a.href=h;if(/^https?:/.test(h)&&!/^art/.test(a.dataset.k))a.target='_blank'}else if(/^(tg|tel2|max|maxch)$/.test(a.dataset.k))a.style.display='none';else a.addEventListener('click',function(e){e.preventDefault()})});
 if(!CFG.art1&&!CFG.art2&&!CFG.art3&&CFG.phone){var pz=root.querySelector('#poleznoe .arts');if(pz)pz.style.display='none'}
+if(!CFG.max){var qm=root.querySelector('.qz-max');if(qm)qm.style.display='none'}
 root.querySelector('#elYear').textContent=new Date().getFullYear();
 /* цели Метрики на кнопки связи */
 var G={tel:'tel_click',tel2:'tel_click',wa:'wa_click',max:'max_click',maxch:'max_click',tg:'tg_click'};
@@ -672,7 +673,7 @@ function calc(){var area=+qz.querySelector('#qzArea').value||0,q={},nm={svet:'Т
  qz.querySelector('#qzTab').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
  var s=qz.querySelector('#qzSum'),lo=sum*(1-sp),hi=sum*(1+sp);s.classList.toggle('lock',!shown&&sum>0);
  if(sum>0)s.innerHTML='<small>'+(shown?'Работы по нашему прайсу, примерно':'Оставьте телефон справа — покажем цену')+'</small><b>'+rub(lo)+' — '+rub(hi)+'</b><small>Без материалов. Точная цена — после замеров и уточнения метражей.</small>';
- else s.innerHTML='<small>Объём работ посчитан</small><b>'+rows.length+' позиций</b><small>Цену пришлём в WhatsApp или MAX. Точная цена — после замеров и уточнения метражей.</small>';
+ else s.innerHTML='<small>Объём работ посчитан</small><b>'+rows.length+' позиций</b><small>Цену пришлём в WhatsApp. Точная цена — после замеров и уточнения метражей.</small>';
  lastText=['Расчёт с сайта: '+qz.querySelector('#qzObj').value+(area?', '+area+' м²':'')+', стены: '+qz.querySelector('#qzWall').selectedOptions[0].text].concat(
   rooms.map(function(r){return r.n+': свет '+r.c.svet+', выкл. '+r.c.vykl+', розетки '+r.c.rozetka+(r.c.led?', подсветка '+r.c.led+' м':'')+(r.d.length?', '+r.d.map(function(d){return DEV[d]}).join(', '):'')}),
   sum>0?['Работы по калькулятору: '+rub(lo)+' — '+rub(hi)+' (без материалов)']:[]).join('\n')}
