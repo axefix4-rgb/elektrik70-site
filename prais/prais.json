@@ -134,7 +134,7 @@
    "nazvanie": "Установка светильника",
    "ed": "шт",
    "cena": 1000.0,
-   "ot": false
+   "ot": true
   },
   {
    "kod": "shchit_12",
@@ -304,7 +304,8 @@
     "kabel_2_5": 3.0
    },
    "svet": {
-    "kabel_2_5": 5.0
+    "kabel_2_5": 5.0,
+    "svetilnik": 1.0
    },
    "tv": {
     "gnezdo": 1.0,
