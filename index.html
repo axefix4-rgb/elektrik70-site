@@ -42,6 +42,20 @@
 #electric nav a:after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--y);transition:width .25s}
 #electric nav a:hover:after,#electric nav a.on:after{width:100%}
 #electric nav a.on{color:#fff}
+#electric .hc{display:flex;align-items:center;gap:6px;background:#15181a;border:1px solid #2a2e31;border-radius:14px;padding:5px 8px}
+#electric .hc-i{display:flex;align-items:center;gap:9px;padding:4px 12px;white-space:nowrap;color:#fff}
+#electric .hc-i+.hc-i{border-left:1px solid #2a2e31}
+#electric .hc-i small{display:block;font-size:11px;color:var(--mut);line-height:1.2}
+#electric .hc-i b{display:block;font-size:15px;font-weight:800;line-height:1.25}
+#electric a.hc-i:hover b{color:var(--y)}
+#electric .hc-ic{width:32px;height:32px;border-radius:9px;background:rgba(255,204,0,.12);display:flex;align-items:center;justify-content:center;flex:none}
+#electric .hc-ic svg{width:18px;height:18px;fill:none;stroke:var(--y);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#electric .top .w{max-width:1440px}
+#electric nav{white-space:nowrap;gap:18px}
+@media(max-width:1379px) and (min-width:1061px){#electric .hc-3{display:none}}
+@media(max-width:1250px) and (min-width:1061px){#electric .hc-2{display:none}}
+@media(max-width:760px){#electric .hc-2,#electric .hc-3{display:none}}
+@media(max-width:640px){#electric .hc{padding:2px 4px;border-radius:11px}#electric .hc-i{padding:3px 6px;gap:7px}#electric .hc-i small{display:none}#electric .hc-i b{font-size:14px}#electric .hc-ic{width:28px;height:28px}}
 #electric .tel{font-weight:800;white-space:nowrap}
 #electric .tel small{display:block;font-size:11px;color:var(--mut);font-weight:400;text-align:right}
 #electric .prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--y);box-shadow:0 0 10px var(--y)}
@@ -248,7 +262,7 @@
 #electric .qz-send{background:#15181a;border:1px solid var(--line);border-radius:14px;padding:18px}
 #electric .qz-send h3{margin:0 0 4px;font-size:22px}#electric .qz-send p{margin:0 0 12px;color:var(--mut);font-size:15px}
 #electric .qz-send label{margin-bottom:12px}
-#electric .qz-via{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 14px;font-size:15px;color:var(--mut)}#electric .qz-via label{display:flex;align-items:center;gap:6px;margin:0;color:#fff;cursor:pointer}#electric .qz input[type=radio]{display:inline-block;width:18px;height:18px;margin:0;accent-color:#ffcc00}
+#electric .qz-via{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:15px;color:var(--mut)}#electric .qz-via label{display:flex;align-items:center;gap:6px;margin:0;color:#fff;cursor:pointer}#electric .qz-via>span{flex-basis:100%}#electric .qz-via label{padding:8px 12px;border:1px solid #2f3437;border-radius:10px;background:#1a1d20;font-size:15px}#electric .qz-via label:has(input:checked){border-color:var(--y);background:rgba(255,204,0,.1)}#electric .qz-via input[type=radio]{display:inline-block;width:18px;height:18px;margin:0;accent-color:#ffcc00}
 #electric .qz-sum.lock b{filter:blur(9px);user-select:none}#electric .qz-send .btn{width:100%}
 @media(max-width:820px){#electric .qz{padding:16px}#electric .qz-g{grid-template-columns:1fr}#electric .qz-res{grid-template-columns:1fr}#electric .qz-nav .btn{flex:1}}
 /* сцена «ток по проводам» */
@@ -294,7 +308,11 @@
 <header class="top"><div class="w">
   <a class="brand" href="#top"><span class="bolt"><i></i></span><span data-cfg="name">Электрик</span></a>
   <nav><a href="#uslugi">Услуги</a><a href="#sostav">Что входит</a><a href="#ceny">Цены</a><a href="#raschet">Калькулятор</a><a href="#obekty">Объекты</a><a href="#faq">Вопросы</a><a href="#kontakty">Контакты</a></nav>
-  <a class="tel" data-k="tel" href="#"><span data-cfg="phone">[ТЕЛЕФОН]</span><small data-cfg="hours">[ЧАСЫ РАБОТЫ]</small></a>
+  <div class="hc">
+    <a class="hc-i" data-k="tel" href="#"><span class="hc-ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span><small>Мобильный</small><b data-cfg="phone">[ТЕЛЕФОН]</b></span></a>
+    <a class="hc-i hc-2" data-k="tel2" href="#"><span class="hc-ic"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><small>Городской</small><b data-cfg="phone2"></b></span></a>
+    <div class="hc-i hc-3"><span class="hc-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Работаем</small><b data-cfg="hours">[ЧАСЫ РАБОТЫ]</b></span></div>
+  </div>
 </div><span class="prog"></span></header>
 
 <!-- 1. ПЕРВЫЙ ЭКРАН -->
@@ -318,7 +336,7 @@
   </div>
   <form class="form fade" id="zayavka" novalidate>
     <h3>Рассчитать смету</h3>
-    <p>Заполните — откроется WhatsApp с готовым текстом заявки, останется нажать «Отправить».</p>
+    <p>Заполните и выберите, где удобнее продолжить: откроется мессенджер с текстом заявки или звонок.</p>
     <label class="f" for="elPh">Телефон *</label>
     <input id="elPh" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__">
     <div class="row2">
@@ -329,7 +347,8 @@
     <label class="f" for="elSrv">Что нужно</label>
     <select id="elSrv" name="srv"><option>Замена проводки</option><option>Электромонтаж под ключ</option><option>Электрика в частном доме</option><option>Электрощит</option><option>Пока не знаю — нужна консультация</option></select>
     <label class="agree"><input type="checkbox" id="elOk" checked> <span>Согласен на обработку персональных данных по <a data-k="policy" href="#">политике</a></span></label>
-    <button class="btn" type="submit">Продолжить в WhatsApp</button>
+    <div class="qz-via"><span>Где продолжить:</span><label><input type="radio" name="elVia" value="wa" checked> WhatsApp</label><label><input type="radio" name="elVia" value="max"> MAX</label><label><input type="radio" name="elVia" value="tg"> Telegram</label><label><input type="radio" name="elVia" value="tel"> Позвонить</label></div>
+    <button class="btn" type="submit" id="elGo">Продолжить в WhatsApp</button>
     <div class="msg" id="elMsg"></div>
   </form>
 </div></section>
@@ -425,8 +444,8 @@
           <h3>Узнать цену</h3><p>Оставьте телефон — сразу покажем цену «от … до …» по нашему прайсу, а подробный расчёт пришлём в мессенджер.</p>
           <label>Телефон *<input id="qzPh" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__"></label>
           <label class="agree"><input type="checkbox" id="qzOk" checked><span>Согласен на обработку персональных данных по <a data-k="policy" href="#">политике</a></span></label>
-          <div class="qz-via"><span>Куда прислать расчёт:</span><label><input type="radio" name="qzVia" value="wa" checked> WhatsApp</label><label><input type="radio" name="qzVia" value="max"> MAX</label></div>
-          <button class="btn" type="button" id="qzGo">Показать цену и получить расчёт</button>
+          <div class="qz-via"><span>Где продолжить:</span><label><input type="radio" name="qzVia" value="wa" checked> WhatsApp</label><label><input type="radio" name="qzVia" value="max"> MAX</label><label><input type="radio" name="qzVia" value="tg"> Telegram</label><label><input type="radio" name="qzVia" value="tel"> Позвонить</label></div>
+          <button class="btn" type="button" id="qzGo">Показать цену и продолжить в WhatsApp</button>
           <div class="msg" id="qzMsg"></div>
           <button class="btn o" type="button" data-go="2" style="margin-top:10px;width:100%">← Изменить комнаты</button>
         </div>
@@ -558,6 +577,7 @@ var CFG={
 };
 var root=document.getElementById('electric'),$=function(s){return root.querySelectorAll(s)},R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function goal(g){try{if(CFG.metrika&&window.ym)ym(CFG.metrika,'reachGoal',g)}catch(e){}}
+var VIA_N={wa:'WhatsApp',max:'MAX',tg:'Telegram',tel:'звонок'};
 /* Яндекс Метрика: подключается, когда в CFG.metrika вписан номер счётчика */
 if(CFG.metrika){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
  ym(CFG.metrika,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true})}
@@ -600,11 +620,11 @@ f.addEventListener('submit',function(e){e.preventDefault();var d=ph.value.replac
  if(d.length<10||d.length>12){ph.classList.remove('bad');void ph.offsetWidth;ph.classList.add('bad');ph.focus();msg.innerHTML='<b style="color:#ff8a7d">Укажите телефон — на него перезвоним.</b>';return}
  if(!root.querySelector('#elOk').checked){msg.innerHTML='<b style="color:#ff8a7d">Отметьте согласие на обработку данных.</b>';return}
  ph.classList.remove('bad');goal('form_submit');
- var t='Заявка с сайта\nОбъект: '+root.querySelector('#elObj').value+'\nПлощадь: '+(root.querySelector('#elM2').value||'не указана')+' м²\nНужно: '+root.querySelector('#elSrv').value+'\nТелефон: '+ph.value;
- sendLead({phone:ph.value,text:t,service:root.querySelector('#elSrv').value},'wa',function(){
- if(CFG.wa){window.open('https://wa.me/'+CFG.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(t),'_blank');
-  msg.innerHTML='<b>Спасибо! Нажмите «Отправить» в WhatsApp — заявка уйдёт нам.</b>'+(tel?' Не открылось — позвоните: <a href="'+tel+'">'+CFG.phone+'</a>':'')}
- else msg.innerHTML='<b style="color:#ffe066">Демо-режим: впишите номер WhatsApp в настройки (CFG.wa).</b>'})});
+ var via=viaOf(f,'elVia'),t='Заявка с сайта\nОбъект: '+root.querySelector('#elObj').value+'\nПлощадь: '+(root.querySelector('#elM2').value||'не указана')+' м²\nНужно: '+root.querySelector('#elSrv').value+'\nТелефон: '+ph.value+'\nСвязь: '+VIA_N[via];
+ sendLead({phone:ph.value,text:t,service:root.querySelector('#elSrv').value},via,function(res,w){
+ if(res==='bot'){msg.innerHTML='<b>Открыли бота «Электрик» в MAX — нажмите «Начать».</b>';return}
+ openVia(via,t,msg,w)})});
+viaBtn(f,'elVia',root.querySelector('#elGo'),'');
 /* отправка заявки в систему «Заявки» (если задан CFG.leadApi) */
 /* откуда пришёл человек: метки из ссылки (utm_*, yclid, src) запоминаются при первом заходе на 30 дней */
 var SRC_KEYS=['src','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'];
@@ -615,6 +635,18 @@ function srcInfo(){var q=new URLSearchParams(location.search),o={},has=false;
  delete o.t;return o}
 var SRC=srcInfo();
 function srcTag(){return SRC.src||SRC.utm_source||''}
+function viaOf(el,name){return (el.querySelector('input[name='+name+']:checked')||{}).value||'wa'}
+function viaBtn(el,name,btn,pre){function u(){var v=viaOf(el,name);var x=pre+(v==='tel'?'позвонить':'продолжить в '+VIA_N[v]);btn.textContent=x.charAt(0).toUpperCase()+x.slice(1)}
+ [].forEach.call(el.querySelectorAll('input[name='+name+']'),function(r){r.addEventListener('change',u)});u()}
+/* открыть выбранный канал: WhatsApp — с готовым текстом; MAX и Telegram — текст копируется, вставить в чат; звонок */
+function openVia(via,t,msg,w){var telL=links.tel;
+ function copy(){try{navigator.clipboard.writeText(t)}catch(e){}}
+ function go(u){if(w)w.location=u;else window.open(u,'_blank')}
+ if(via==='tel'&&telL){if(w)w.close();location.href=telL;goal('tel_click');msg.innerHTML='<b>Звоним: <a href="'+telL+'">'+CFG.phone+'</a>. Заявка у нас — если не дозвонитесь, перезвоним.</b>';return}
+ if(via==='max'&&CFG.max){copy();go(CFG.max);msg.innerHTML='<b>Открыли чат MAX. Текст заявки скопирован — вставьте его в чат и отправьте.</b>';return}
+ if(via==='tg'&&links.tg){copy();go(links.tg);msg.innerHTML='<b>Открыли Telegram. Текст заявки скопирован — вставьте его в чат и отправьте.</b>';return}
+ if(CFG.wa){go('https://wa.me/'+CFG.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(t));msg.innerHTML='<b>Нажмите «Отправить» в WhatsApp — заявка уйдёт нам.</b>'+(telL?' Не открылось — позвоните: <a href="'+telL+'">'+CFG.phone+'</a>':'');return}
+ msg.innerHTML='<b style="color:#ffe066">Демо-режим: впишите номер WhatsApp в настройки (CFG.wa).</b>'}
 function sendLead(o,via,fallback){var body=JSON.stringify({phone:o.phone,text:(o.text||'').slice(0,4000),service:o.service||'',via:via,page:location.href,src:srcTag(),
  utm_source:SRC.utm_source||'',utm_medium:SRC.utm_medium||'',utm_campaign:SRC.utm_campaign||'',utm_content:SRC.utm_content||'',utm_term:SRC.utm_term||'',yclid:SRC.yclid||''});
  if(!CFG.leadApi){fallback(null);return}
@@ -680,7 +712,7 @@ function calc(){var area=+qz.querySelector('#qzArea').value||0,q={},nm={svet:'Т
  qz.querySelector('#qzTab').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
  var s=qz.querySelector('#qzSum'),lo=sum*(1-sp),hi=sum*(1+sp);s.classList.toggle('lock',!shown&&sum>0);
  if(sum>0)s.innerHTML='<small>'+(shown?'Работы по нашему прайсу, примерно':'Оставьте телефон справа — покажем цену')+'</small><b>'+rub(lo)+' — '+rub(hi)+'</b><small>Без материалов. Точная цена — после замеров и уточнения метражей.</small>';
- else s.innerHTML='<small>Объём работ посчитан</small><b>'+rows.length+' позиций</b><small>Цену пришлём в WhatsApp или MAX. Точная цена — после замеров и уточнения метражей.</small>';
+ else s.innerHTML='<small>Объём работ посчитан</small><b>'+rows.length+' позиций</b><small>Цену пришлём в удобный мессенджер. Точная цена — после замеров и уточнения метражей.</small>';
  lastText=['Расчёт с сайта: '+qz.querySelector('#qzObj').value+(area?', '+area+' м²':'')+', стены: '+qz.querySelector('#qzWall').selectedOptions[0].text].concat(
   rooms.map(function(r){return r.n+': свет '+r.c.svet+', выкл. '+r.c.vykl+', розетки '+r.c.rozetka+(r.c.led?', подсветка '+r.c.led+' м':'')+(r.d.length?', '+r.d.map(function(d){return DEV[d]}).join(', '):'')}),
   sum>0?['Работы по калькулятору: '+rub(lo)+' — '+rub(hi)+' (без материалов)']:[]).join('\n')}
@@ -688,13 +720,11 @@ qz.querySelector('#qzGo').addEventListener('click',function(){var ph=qz.querySel
  if(d.length<10){ph.classList.remove('bad');void ph.offsetWidth;ph.classList.add('bad');ph.focus();return}
  if(!qz.querySelector('#qzOk').checked){msg.innerHTML='<b style="color:#ffe066">Отметьте согласие на обработку данных.</b>';return}
  shown=true;calc();goal('quiz_submit');
- var via=(qz.querySelector('input[name=qzVia]:checked')||{}).value||'wa',t=lastText+'\nТелефон: '+ph.value+'\nПрислать расчёт в: '+(via==='max'?'MAX':'WhatsApp');
+ var via=viaOf(qz,'qzVia'),t=lastText+'\nТелефон: '+ph.value+'\nСвязь: '+VIA_N[via];
  sendLead({phone:ph.value,text:t,service:'Расчёт калькулятора'},via,function(res,w){
  if(res==='bot'){msg.innerHTML='<b>Открыли бота «Электрик» в MAX — нажмите «Начать», и он пришлёт ваш расчёт.</b>';return}
- if(via==='max'&&CFG.max){try{navigator.clipboard.writeText(t)}catch(e){}if(w)w.location=CFG.max;else window.open(CFG.max,'_blank');
-  msg.innerHTML='<b>Открыли чат MAX. Текст расчёта скопирован — вставьте его в чат и отправьте.</b>'}
- else if(CFG.wa){window.open('https://wa.me/'+CFG.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(t),'_blank');msg.innerHTML='<b>Нажмите «Отправить» в WhatsApp — пришлём подробный расчёт туда же.</b>'}
- else msg.innerHTML='<b style="color:#ffe066">Демо-режим: впишите номер WhatsApp в настройки (CFG.wa).</b>'})});
+ openVia(via,t,msg,w)})});
+viaBtn(qz,'qzVia',qz.querySelector('#qzGo'),'Показать цену и ');
 })();
 
 })();
