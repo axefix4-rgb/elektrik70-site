@@ -457,12 +457,12 @@
       <div class="qz-res">
         <div><div class="qz-sum" id="qzSum"></div><table class="qz-t" id="qzTab"></table></div>
         <div class="qz-send">
-          <h3>Узнать цену</h3><p>Оставьте телефон — сразу покажем цену «от … до …» по нашему прайсу, а подробный расчёт пришлём в мессенджер.</p>
+          <h3>Подробный расчёт</h3><p>Цена «от … до …» уже посчитана. Оставьте телефон — пришлём подробный расчёт в мессенджер и договоримся о бесплатном выезде на замер.</p>
           <label>Кодовое слово для скидки<input id="qzCode" maxlength="20" placeholder="если есть" autocomplete="off"></label>
           <label>Телефон *<input id="qzPh" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__"></label>
           <label class="agree"><input type="checkbox" id="qzOk" checked><span>Согласен на обработку персональных данных по <a data-k="policy" href="#">политике</a></span></label>
           <div class="qz-via"><span>Где продолжить:</span><label><input type="radio" name="qzVia" value="wa" checked> WhatsApp</label><label><input type="radio" name="qzVia" value="max"> MAX</label><label><input type="radio" name="qzVia" value="tg"> Telegram</label><label><input type="radio" name="qzVia" value="tel"> Позвонить</label></div>
-          <button class="btn" type="button" id="qzGo">Показать цену и продолжить в WhatsApp</button>
+          <button class="btn" type="button" id="qzGo">Получить расчёт и продолжить в WhatsApp</button>
           <div class="msg" id="qzMsg"></div>
           <button class="btn o" type="button" data-go="2" style="margin-top:10px;width:100%">← Изменить комнаты</button>
         </div>
@@ -722,7 +722,7 @@ function step(n){if(!started){started=true;goal('quiz_start')}
  qz.querySelectorAll('.qz-steps b').forEach(function(b){b.classList.toggle('on',+b.dataset.s<=n)});
  if(n==3)calc();qz.scrollIntoView({behavior:'smooth',block:'start'})}
 qz.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.go)})});
-var lastText='',shown=false;
+var lastText='',shown=true;
 function fmt(x){return Math.round(x/100)*100+''}
 function rub(x){return fmt(x).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'}
 function calc(){var area=+qz.querySelector('#qzArea').value||0,q={},nm={svet:'Точки света (кабель и установка светильника)',vykl:'Выключатели (гнездо, подрозетник, установка)',vmesto:'Штроба и кабель к выключателям (3 м на место, примерно)',rozetka:'Розетки (гнездо, подрозетник, установка)',rmesto:'Штроба и кабель к розеткам (3 м на место, примерно)',tv:'ТВ / интернет',plita:'Линия под плиту',duhovka:'Линия под духовку',posuda:'Линия под посудомойку',stiral:'Линия под стиральную',boiler:'Линия под бойлер',pol:'Тёплый пол',kond:'Линия под кондиционер',komnata:'Распред. коробки (2 на комнату)',shchit:'Щит до 12 модулей (монтаж и сборка)'};
@@ -753,7 +753,7 @@ qz.querySelector('#qzGo').addEventListener('click',function(){var ph=qz.querySel
  sendLead({phone:ph.value,text:t,service:'Расчёт калькулятора'},via,function(res,w){
  if(res==='bot'){msg.innerHTML='<b>Открыли бота «Электрик» в MAX — нажмите «Начать», и он пришлёт ваш расчёт.</b>';return}
  openVia(via,t,msg,w)})});
-viaBtn(qz,'qzVia',qz.querySelector('#qzGo'),'Показать цену и ');
+viaBtn(qz,'qzVia',qz.querySelector('#qzGo'),'Получить расчёт и ');
 })();
 
 })();
