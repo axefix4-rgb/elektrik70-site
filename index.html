@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ffcc00'/><path d='M36 6 12 37h16l-5 21 29-34H36l8-18z' fill='%23111'/></svg>">
 <link rel="apple-touch-icon" href="foto/icon-180.png">
 <title>Замена и монтаж электропроводки в Томске под ключ</title>
@@ -70,6 +72,8 @@
 #electric h1 .y{color:var(--y);text-shadow:0 0 28px rgba(255,204,0,.35)}
 #electric .sub{font-size:19px;color:#d6dadd;margin:0 0 26px;max-width:600px}
 #electric .acts{display:flex;gap:10px;flex-wrap:wrap}#electric .hero .acts .btn{padding:13px 18px;font-size:16px}
+#electric .gift{display:flex;gap:10px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--y);border-radius:12px;background:rgba(255,204,0,.09);font-weight:700;box-shadow:0 0 26px -8px rgba(255,204,0,.5)}
+#electric .gift[hidden]{display:none}@media(min-width:1061px){#electric #gift{display:none}}@media(max-width:1060px){#electric #gift2{display:none}}#electric .gift b{font-size:22px}#electric .gift.sm{margin:0 0 14px;font-size:15px}
 #electric .points{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 0;padding:0;list-style:none;color:#cfd3d6;font-size:15px}
 #electric .points li:before{content:'✓';color:var(--y);font-weight:900;margin-right:8px}
 #electric .fade{opacity:0;transform:translateY(16px);transition:opacity .7s .5s,transform .7s .5s}
@@ -332,17 +336,19 @@
   <div>
     <div class="tag fade">Томск</div>
     <h1>Замена и&nbsp;монтаж электропроводки <span class="y">в&nbsp;Томске</span> под&nbsp;ключ</h1>
-    <p class="sub fade">Квартиры, новостройки и частные дома: меняем старую проводку, монтируем электрику с нуля, собираем щит. Осмотр и смета — до начала работ.</p>
+    <p class="sub fade">Квартиры, новостройки и частные дома: меняем старую проводку, монтируем электрику с нуля, собираем щит. Выезд, замер и смета — бесплатно.</p>
     <div class="acts fade">
       <a class="btn pulse" href="#zayavka">Получить смету</a>
       <a class="btn o" data-k="tel" href="#">☎ Позвонить</a>
       <a class="btn o" data-k="max" href="#">Написать в MAX</a>
       <a class="btn o" data-k="wa" href="#">WhatsApp</a>
     </div>
-    <ul class="points fade"><li>Смета — до начала работ</li><li>Только крупные работы — без «электрика на час»</li><li>Квартиры, новостройки, частные дома</li></ul>
+    <ul class="points fade"><li>Гарантия на работы — 2 года</li><li>Согласованная сумма в смете не меняется</li><li>Оплата по этапам</li><li>Только крупные работы</li></ul>
+    <div class="gift" id="gift" hidden><b>🎁</b><span></span></div>
   </div>
   <form class="form fade" id="zayavka" novalidate>
     <h3>Рассчитать смету</h3>
+    <div class="gift sm" id="gift2" hidden><b>🎁</b><span></span></div>
     <p>Заполните и выберите, где удобнее продолжить: откроется мессенджер с текстом заявки или звонок.</p>
     <label class="f" for="elPh">Телефон *</label>
     <input id="elPh" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__">
@@ -353,6 +359,8 @@
     </div>
     <label class="f" for="elSrv">Что нужно</label>
     <select id="elSrv" name="srv"><option>Замена проводки</option><option>Электромонтаж под ключ</option><option>Электрика в частном доме</option><option>Электрощит</option><option>Пока не знаю — нужна консультация</option></select>
+    <label class="f" for="elCode">Кодовое слово для скидки</label>
+    <input id="elCode" name="code" maxlength="20" placeholder="если есть" autocomplete="off">
     <label class="agree"><input type="checkbox" id="elOk" checked> <span>Согласен на обработку персональных данных по <a data-k="policy" href="#">политике</a></span></label>
     <div class="qz-via"><span>Где продолжить:</span><label><input type="radio" name="elVia" value="wa" checked> WhatsApp</label><label><input type="radio" name="elVia" value="max"> MAX</label><label><input type="radio" name="elVia" value="tg"> Telegram</label><label><input type="radio" name="elVia" value="tel"> Позвонить</label></div>
     <button class="btn" type="submit" id="elGo">Продолжить в WhatsApp</button>
@@ -423,7 +431,7 @@
 <!-- 6. ОБЪЕКТЫ (удалите блок целиком, если своих фото нет) -->
 <!-- КАЛЬКУЛЯТОР СМЕТЫ (квиз) -->
 <section id="raschet" style="background:#0f1213"><div class="w">
-  <div class="rv"><div class="tag">Калькулятор</div><h2>Посчитайте смету <em>за 2 минуты</em></h2><p class="lead">Отметьте комнаты и сколько в каждой светильников, выключателей, розеток и техники. Посчитаем по нашему прайсу, а точную цену скажем после замеров на объекте.</p></div>
+  <div class="rv"><div class="tag">Калькулятор</div><h2>Узнайте стоимость работ <em>за 5 минут</em></h2><p class="lead">Монтаж кабеля — от 210 ₽/м. Отметьте комнаты и сколько в каждой светильников, выключателей, розеток и техники. Посчитаем по нашему прайсу, а точную цену скажем после замеров на объекте.</p></div>
   <div class="qz rv" id="qz">
     <div class="qz-steps"><b class="on" data-s="1">1. Объект</b><b data-s="2">2. Комнаты</b><b data-s="3">3. Итог</b></div>
     <!-- шаг 1 -->
@@ -449,6 +457,7 @@
         <div><div class="qz-sum" id="qzSum"></div><table class="qz-t" id="qzTab"></table></div>
         <div class="qz-send">
           <h3>Узнать цену</h3><p>Оставьте телефон — сразу покажем цену «от … до …» по нашему прайсу, а подробный расчёт пришлём в мессенджер.</p>
+          <label>Кодовое слово для скидки<input id="qzCode" maxlength="20" placeholder="если есть" autocomplete="off"></label>
           <label>Телефон *<input id="qzPh" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__"></label>
           <label class="agree"><input type="checkbox" id="qzOk" checked><span>Согласен на обработку персональных данных по <a data-k="policy" href="#">политике</a></span></label>
           <div class="qz-via"><span>Где продолжить:</span><label><input type="radio" name="qzVia" value="wa" checked> WhatsApp</label><label><input type="radio" name="qzVia" value="max"> MAX</label><label><input type="radio" name="qzVia" value="tg"> Telegram</label><label><input type="radio" name="qzVia" value="tel"> Позвонить</label></div>
@@ -627,20 +636,32 @@ f.addEventListener('submit',function(e){e.preventDefault();var d=ph.value.replac
  if(d.length<10||d.length>12){ph.classList.remove('bad');void ph.offsetWidth;ph.classList.add('bad');ph.focus();msg.innerHTML='<b style="color:#ff8a7d">Укажите телефон — на него перезвоним.</b>';return}
  if(!root.querySelector('#elOk').checked){msg.innerHTML='<b style="color:#ff8a7d">Отметьте согласие на обработку данных.</b>';return}
  ph.classList.remove('bad');goal('form_submit');
- var via=viaOf(f,'elVia'),t='Заявка с сайта\nОбъект: '+root.querySelector('#elObj').value+'\nПлощадь: '+(root.querySelector('#elM2').value||'не указана')+' м²\nНужно: '+root.querySelector('#elSrv').value+'\nТелефон: '+ph.value+'\nСвязь: '+VIA_N[via];
+ var via=viaOf(f,'elVia'),t='Заявка с сайта\nОбъект: '+root.querySelector('#elObj').value+'\nПлощадь: '+(root.querySelector('#elM2').value||'не указана')+' м²\nНужно: '+root.querySelector('#elSrv').value+'\nТелефон: '+ph.value+skidkaLine(root.querySelector('#elCode'))+'\nСвязь: '+VIA_N[via];
  sendLead({phone:ph.value,text:t,service:root.querySelector('#elSrv').value},via,function(res,w){
  if(res==='bot'){msg.innerHTML='<b>Открыли бота «Электрик» в MAX — нажмите «Начать».</b>';return}
  openVia(via,t,msg,w)})});
 viaBtn(f,'elVia',root.querySelector('#elGo'),'');
 /* отправка заявки в систему «Заявки» (если задан CFG.leadApi) */
 /* откуда пришёл человек: метки из ссылки (utm_*, yclid, src) запоминаются при первом заходе на 30 дней */
-var SRC_KEYS=['src','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'];
+var SRC_KEYS=['skidka','src','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'];
 function srcInfo(){var q=new URLSearchParams(location.search),o={},has=false;
  SRC_KEYS.forEach(function(k){var v=q.get(k);if(v){o[k]=v.slice(0,200);has=true}});
  try{if(has){o.t=Date.now();localStorage.setItem('el_src',JSON.stringify(o))}
   else{var s=JSON.parse(localStorage.getItem('el_src')||'null');if(s&&Date.now()-(s.t||0)<30*864e5)o=s}}catch(e){}
  delete o.t;return o}
 var SRC=srcInfo();
+
+/* скидка точечно: ?skidka=pens|molod|novo|zamena в ссылке объявления или слова в запросе (utm_term, кампания, группа) */
+var SKIDKA={pens:'Скидка пенсионерам',molod:'Скидка молодожёнам',novo:'Скидка на электрику в новостройке',zamena:'Скидка при замене проводки'};
+var KOD={pens:'Со стажем',molod:'Совет да любовь'},GIFT={pens:'Скидка пенсионерам: назовите при звонке слово «Со стажем» — и мы учтём скидку в смете.',molod:'Скидка молодожёнам: назовите при звонке слово «Совет да любовь» — и мы учтём скидку в смете.',novo:'Скидка на электрику в новостройке — сумму скажем после расчёта.',zamena:'Скидка при замене старой проводки — сумму скажем после расчёта.'};
+function codeOf(v){v=(v||'').trim().toUpperCase().replace(/Ё/g,'Е').replace(/\s+/g,'');if(!v)return '';if(/^(СОСТАЖЕМ|СТАЖ|60\+?)$/.test(v))return 'pens';if(/^(СОВЕТДАЛЮБОВЬ|СОВЕТИЛЮБОВЬ)$/.test(v.replace(/[.,!«»"-]/g,'')))return 'molod';return '?'}
+function skidkaLine(inp){var c=codeOf(inp&&inp.value),k=c&&c!=='?'?c:SK;return (inp&&inp.value.trim()?'\nКодовое слово: '+inp.value.trim()+(c==='?'?' (не распознано)':''):'')+(k?'\nСкидка: '+SKIDKA[k]:'')}
+function skidkaOf(){if(SKIDKA[SRC.skidka])return SRC.skidka;var t=[SRC.utm_term,SRC.utm_campaign,SRC.utm_content].join(' ').toLowerCase();
+ try{t=decodeURIComponent(t)}catch(e){}
+ if(/пенсион/.test(t))return 'pens';if(/молодож|свадьб/.test(t))return 'molod';if(/новострой/.test(t))return 'novo';if(/замен/.test(t))return 'zamena';return ''}
+var SK=skidkaOf();
+if(SK){['#gift','#gift2'].forEach(function(id){var g=root.querySelector(id);g.hidden=false;g.querySelector('span').textContent=GIFT[SK]});
+ if(KOD[SK])['#elCode','#qzCode'].forEach(function(id){var i=root.querySelector(id);if(i)i.value=KOD[SK]})}
 function srcTag(){return SRC.src||SRC.utm_source||''}
 function viaOf(el,name){return (el.querySelector('input[name='+name+']:checked')||{}).value||'wa'}
 function viaBtn(el,name,btn,pre){function u(){var v=viaOf(el,name);var x=pre+(v==='tel'?'позвонить':'продолжить в '+VIA_N[v]);btn.textContent=x.charAt(0).toUpperCase()+x.slice(1)}
@@ -727,7 +748,7 @@ qz.querySelector('#qzGo').addEventListener('click',function(){var ph=qz.querySel
  if(d.length<10){ph.classList.remove('bad');void ph.offsetWidth;ph.classList.add('bad');ph.focus();return}
  if(!qz.querySelector('#qzOk').checked){msg.innerHTML='<b style="color:#ffe066">Отметьте согласие на обработку данных.</b>';return}
  shown=true;calc();goal('quiz_submit');
- var via=viaOf(qz,'qzVia'),t=lastText+'\nТелефон: '+ph.value+'\nСвязь: '+VIA_N[via];
+ var via=viaOf(qz,'qzVia'),t=lastText+skidkaLine(qz.querySelector('#qzCode'))+'\nТелефон: '+ph.value+'\nСвязь: '+VIA_N[via];
  sendLead({phone:ph.value,text:t,service:'Расчёт калькулятора'},via,function(res,w){
  if(res==='bot'){msg.innerHTML='<b>Открыли бота «Электрик» в MAX — нажмите «Начать», и он пришлёт ваш расчёт.</b>';return}
  openVia(via,t,msg,w)})});
