@@ -355,7 +355,7 @@ var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBe
   <form class="form fade" id="zayavka" novalidate>
     <h3>Рассчитать смету</h3>
     <div class="gift sm" id="gift2" hidden><b>🎁</b><span></span></div>
-    <p>Заполните и выберите, где удобнее продолжить: откроется мессенджер с текстом заявки или звонок.</p>
+    <p>Оставьте телефон — перезвоним в течение 15 минут (с 9:00 до 20:00). Или выберите мессенджер.</p>
     <label class="f" for="elPh">Телефон *</label>
     <input id="elPh" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__">
     <div class="row2">
@@ -368,7 +368,7 @@ var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBe
     <label class="f" for="elCode">Кодовое слово для скидки</label>
     <input id="elCode" name="code" maxlength="20" placeholder="если есть" autocomplete="off">
     <label class="agree"><input type="checkbox" id="elOk" checked> <span>Согласен на обработку персональных данных по <a data-k="policy" href="#">политике</a></span></label>
-    <div class="qz-via"><span>Где продолжить:</span><label><input type="radio" name="elVia" value="wa" checked> WhatsApp</label><label><input type="radio" name="elVia" value="max"> MAX</label><label><input type="radio" name="elVia" value="tg"> Telegram</label><label><input type="radio" name="elVia" value="tel"> Позвонить</label></div>
+    <div class="qz-via"><span>Как связаться:</span><label><input type="radio" name="elVia" value="back" checked> Перезвоните мне</label><label><input type="radio" name="elVia" value="wa"> WhatsApp</label><label><input type="radio" name="elVia" value="max"> MAX</label><label><input type="radio" name="elVia" value="tg"> Telegram</label><label><input type="radio" name="elVia" value="tel"> Позвонить</label></div>
     <button class="btn" type="submit" id="elGo">Продолжить в WhatsApp</button>
     <div class="msg" id="elMsg"></div>
   </form>
@@ -462,11 +462,11 @@ var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBe
       <div class="qz-res">
         <div><div class="qz-sum" id="qzSum"></div><table class="qz-t" id="qzTab"></table></div>
         <div class="qz-send">
-          <h3>Узнать цену</h3><p>Оставьте телефон — сразу покажем цену «от … до …» по нашему прайсу, а подробный расчёт пришлём в мессенджер.</p>
+          <h3>Узнать цену</h3><p>Оставьте телефон — сразу покажем цену «от … до …» по нашему прайсу, а подробный расчёт обсудим по телефону или пришлём в мессенджер.</p>
           <label>Кодовое слово для скидки<input id="qzCode" maxlength="20" placeholder="если есть" autocomplete="off"></label>
           <label>Телефон *<input id="qzPh" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__"></label>
           <label class="agree"><input type="checkbox" id="qzOk" checked><span>Согласен на обработку персональных данных по <a data-k="policy" href="#">политике</a></span></label>
-          <div class="qz-via"><span>Где продолжить:</span><label><input type="radio" name="qzVia" value="wa" checked> WhatsApp</label><label><input type="radio" name="qzVia" value="max"> MAX</label><label><input type="radio" name="qzVia" value="tg"> Telegram</label><label><input type="radio" name="qzVia" value="tel"> Позвонить</label></div>
+          <div class="qz-via"><span>Как связаться:</span><label><input type="radio" name="qzVia" value="back" checked> Перезвоните мне</label><label><input type="radio" name="qzVia" value="wa"> WhatsApp</label><label><input type="radio" name="qzVia" value="max"> MAX</label><label><input type="radio" name="qzVia" value="tg"> Telegram</label><label><input type="radio" name="qzVia" value="tel"> Позвонить</label></div>
           <button class="btn" type="button" id="qzGo">Показать цену и продолжить в WhatsApp</button>
           <div class="msg" id="qzMsg"></div>
           <button class="btn o" type="button" data-go="2" style="margin-top:10px;width:100%">← Изменить комнаты</button>
@@ -550,7 +550,7 @@ var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBe
     <details><summary>Нужно ли штробить стены?</summary><div class="ans">Скрытую проводку прокладывают в штробах. Есть и открытый способ — в кабель-каналах. Выбираем на осмотре по стенам и отделке.</div></details>
     <details><summary>Можно заменить проводку частично?</summary><div class="ans">Иногда достаточно заменить отдельные линии. Решаем после осмотра щита и проводки.</div></details>
     <details><summary>Какой кабель ставите?</summary><div class="ans">Медный. Сечение подбираем под нагрузку каждой линии, марку указываем в смете.</div></details>
-    <details><summary>Работаете ли в Северске и по области?</summary><div class="ans">Работаем в Томске. Про выезд в Северск и область — уточните по телефону.</div></details>
+    <details><summary>Работаете ли по области?</summary><div class="ans">Работаем в Томске. Про выезд в область уточните по телефону.</div></details>
   </div>
 </div></section>
 
@@ -592,14 +592,14 @@ var CFG={
   maxch:'',                  // ссылка на канал MAX
   tg:'+79138500469',                     // Telegram без @: 'name' (пусто — кнопка скроется)
   policy:'politika.html',                 // ссылка на политику персональных данных
-  area:'',                   // 'Томск и Северск; по области — по договорённости'
+  area:'',                   // 'Томск; по области — по договорённости'
   legal:'ИП Морозов Алексей Николаевич, ИНН 701408159920, ОГРНИП 317703100106829',                  // 'ИП Иванов И. И., ИНН …, ОГРНИП …'
   leadApi:'https://pravo-otvet.ru/zayavki/api/lead',               // адрес приёма заявок системы «Заявки» (пусто — заявки идут только в мессенджер)
   art1:'',art2:'',art3:''    // ссылки на статьи блога (пусто — блок «Полезное» скроется)
 };
 var root=document.getElementById('electric'),$=function(s){return root.querySelectorAll(s)},R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function goal(g){try{if(CFG.metrika&&window.ym)ym(CFG.metrika,'reachGoal',g)}catch(e){}try{(window._tmr||(window._tmr=[])).push({type:'reachGoal',id:3830155,goal:g})}catch(e){}}
-var VIA_N={wa:'WhatsApp',max:'MAX',tg:'Telegram',tel:'звонок'};
+var VIA_N={back:'перезвоните мне',wa:'WhatsApp',max:'MAX',tg:'Telegram',tel:'звонок'};
 /* Яндекс Метрика: подключается, когда в CFG.metrika вписан номер счётчика */
 if(CFG.metrika){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
  ym(CFG.metrika,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true})}
@@ -641,9 +641,9 @@ f.addEventListener('input',function(){if(!st){st=1;goal('form_start')}});
 f.addEventListener('submit',function(e){e.preventDefault();var d=ph.value.replace(/\D/g,'');
  if(d.length<10||d.length>12){ph.classList.remove('bad');void ph.offsetWidth;ph.classList.add('bad');ph.focus();msg.innerHTML='<b style="color:#ff8a7d">Укажите телефон — на него перезвоним.</b>';return}
  if(!root.querySelector('#elOk').checked){msg.innerHTML='<b style="color:#ff8a7d">Отметьте согласие на обработку данных.</b>';return}
- ph.classList.remove('bad');goal('form_submit');
+ ph.classList.remove('bad');
  var via=viaOf(f,'elVia'),t='Заявка с сайта\nОбъект: '+root.querySelector('#elObj').value+'\nПлощадь: '+(root.querySelector('#elM2').value||'не указана')+' м²\nНужно: '+root.querySelector('#elSrv').value+'\nТелефон: '+ph.value+skidkaLine(root.querySelector('#elCode'))+'\nСвязь: '+VIA_N[via];
- sendLead({phone:ph.value,text:t,service:root.querySelector('#elSrv').value},via,function(res,w){
+ sendLead({phone:ph.value,text:t,service:root.querySelector('#elSrv').value,goal:'form_submit',msg:msg,btn:root.querySelector('#elGo')},via,function(res,w){
  if(res==='bot'){msg.innerHTML='<b>Открыли бота «Электрик» в MAX — нажмите «Начать».</b>';return}
  openVia(via,t,msg,w)})});
 viaBtn(f,'elVia',root.querySelector('#elGo'),'');
@@ -669,8 +669,8 @@ var SK=skidkaOf();
 if(SK){['#gift','#gift2'].forEach(function(id){var g=root.querySelector(id);g.hidden=false;g.querySelector('span').textContent=GIFT[SK]});
  if(KOD[SK])['#elCode','#qzCode'].forEach(function(id){var i=root.querySelector(id);if(i)i.value=KOD[SK]})}
 function srcTag(){return SRC.src||SRC.utm_source||''}
-function viaOf(el,name){return (el.querySelector('input[name='+name+']:checked')||{}).value||'wa'}
-function viaBtn(el,name,btn,pre){function u(){var v=viaOf(el,name);var x=pre+(v==='tel'?'позвонить':'продолжить в '+VIA_N[v]);btn.textContent=x.charAt(0).toUpperCase()+x.slice(1)}
+function viaOf(el,name){return (el.querySelector('input[name='+name+']:checked')||{}).value||'back'}
+function viaBtn(el,name,btn,pre){function u(){var v=viaOf(el,name);var x=v==='back'?(pre?pre+'заказать звонок':'перезвоните мне'):pre+(v==='tel'?'позвонить':'продолжить в '+VIA_N[v]);btn.textContent=x.charAt(0).toUpperCase()+x.slice(1)}
  [].forEach.call(el.querySelectorAll('input[name='+name+']'),function(r){r.addEventListener('change',u)});u()}
 /* открыть выбранный канал: WhatsApp — с готовым текстом; MAX и Telegram — текст копируется, вставить в чат; звонок */
 function openVia(via,t,msg,w){var telL=links.tel;
@@ -684,10 +684,18 @@ function openVia(via,t,msg,w){var telL=links.tel;
 function sendLead(o,via,fallback){var body=JSON.stringify({phone:o.phone,text:(o.text||'').slice(0,4000),service:o.service||'',via:via,page:location.href,src:srcTag(),
  utm_source:SRC.utm_source||'',utm_medium:SRC.utm_medium||'',utm_campaign:SRC.utm_campaign||'',utm_content:SRC.utm_content||'',utm_term:SRC.utm_term||'',yclid:SRC.yclid||''});
  if(!CFG.leadApi){fallback(null);return}
+ if(via==='back'){callBack(o,body);return}
  if(via==='max'){var w=window.open('','_blank');
   fetch(CFG.leadApi,{method:'POST',headers:{'Content-Type':'application/json'},body:body}).then(function(r){return r.json()}).then(function(j){
+   if(j&&j.ok)goal(o.goal);
    if(j&&j.ok&&j.max_url){if(w)w.location=j.max_url;else location.href=j.max_url;fallback('bot')}else fallback(null,w)}).catch(function(){fallback(null,w)})}
- else{try{fetch(CFG.leadApi,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){})}catch(e){}fallback(null)}}
+ else{try{fetch(CFG.leadApi,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)goal(o.goal)}).catch(function(){})}catch(e){}fallback(null)}}
+/* «Перезвоните мне»: ждём ответ CRM и только потом говорим, что заявка принята. Часы — томские (UTC+7). */
+function callWhen(){var h=(new Date().getUTCHours()+7)%24;return h>=9&&h<20?'в течение 15 минут':(h<9?'сегодня после 9:00':'завтра после 9:00')}
+function callBack(o,body){if(o.btn.disabled)return;o.btn.disabled=true;o.msg.innerHTML='<b>Отправляем…</b>';
+ function fail(){o.btn.disabled=false;o.msg.innerHTML='<b style="color:#ff8a7d">Не получилось отправить заявку. Позвоните нам: <a href="'+links.tel+'">'+CFG.phone+'</a></b>'}
+ fetch(CFG.leadApi,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.ok){fail();return}goal(o.goal);o.msg.innerHTML='<b>Спасибо, заявка принята. Перезвоним '+callWhen()+'.</b>'}).catch(fail)}
 /* ===== Калькулятор сметы =====
    Прайс — файл prais/prais.json на хостинге (папка prais рядом с index.html). Калькулятор читает его при открытии страницы;
    ниже — запасная копия на случай, если файл не загрузился. Править прайс — в prais-raboty.xlsx, затем sobrat.py. */
@@ -746,16 +754,16 @@ function calc(){var area=+qz.querySelector('#qzArea').value||0,q={},nm={svet:'Т
  qz.querySelector('#qzTab').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
  var s=qz.querySelector('#qzSum'),lo=sum*(1-sp),hi=sum*(1+sp);s.classList.toggle('lock',!shown&&sum>0);
  if(sum>0)s.innerHTML='<small>'+(shown?'Работы по нашему прайсу, примерно':'Оставьте телефон справа — покажем цену')+'</small><b>'+rub(lo)+' — '+rub(hi)+'</b><small>Без материалов. Точная цена — после замеров и уточнения метражей.</small>';
- else s.innerHTML='<small>Объём работ посчитан</small><b>'+rows.length+' позиций</b><small>Цену пришлём в удобный мессенджер. Точная цена — после замеров и уточнения метражей.</small>';
+ else s.innerHTML='<small>Объём работ посчитан</small><b>'+rows.length+' позиций</b><small>Цену сообщим по телефону или в мессенджере. Точная цена — после замеров и уточнения метражей.</small>';
  lastText=['Расчёт с сайта: '+qz.querySelector('#qzObj').value+(area?', '+area+' м²':'')+', стены: '+qz.querySelector('#qzWall').selectedOptions[0].text].concat(
   rooms.map(function(r){return r.n+': свет '+r.c.svet+', выкл. '+r.c.vykl+', розетки '+r.c.rozetka+(r.c.led?', подсветка '+r.c.led+' м':'')+(r.d.length?', '+r.d.map(function(d){return DEV[d]}).join(', '):'')}),
   sum>0?['Работы по калькулятору: '+rub(lo)+' — '+rub(hi)+' (без материалов)']:[]).join('\n')}
 qz.querySelector('#qzGo').addEventListener('click',function(){var ph=qz.querySelector('#qzPh'),msg=qz.querySelector('#qzMsg'),d=ph.value.replace(/\D/g,'');
  if(d.length<10){ph.classList.remove('bad');void ph.offsetWidth;ph.classList.add('bad');ph.focus();return}
  if(!qz.querySelector('#qzOk').checked){msg.innerHTML='<b style="color:#ffe066">Отметьте согласие на обработку данных.</b>';return}
- shown=true;calc();goal('quiz_submit');
+ shown=true;calc();
  var via=viaOf(qz,'qzVia'),t=lastText+skidkaLine(qz.querySelector('#qzCode'))+'\nТелефон: '+ph.value+'\nСвязь: '+VIA_N[via];
- sendLead({phone:ph.value,text:t,service:'Расчёт калькулятора'},via,function(res,w){
+ sendLead({phone:ph.value,text:t,service:'Расчёт калькулятора',goal:'quiz_submit',msg:msg,btn:qz.querySelector('#qzGo')},via,function(res,w){
  if(res==='bot'){msg.innerHTML='<b>Открыли бота «Электрик» в MAX — нажмите «Начать», и он пришлёт ваш расчёт.</b>';return}
  openVia(via,t,msg,w)})});
 viaBtn(qz,'qzVia',qz.querySelector('#qzGo'),'Показать цену и ');
